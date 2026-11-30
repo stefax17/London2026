@@ -1,21 +1,21 @@
 {
- "checked": "2026-11-30T07:39Z",
+ "checked": "2026-11-30T07:46Z",
  "flights": {
   "BA569": {
    "status": "attesa",
-   "note": "Non ancora visibile negli orari (compare 2-3 giorni prima)"
+   "note": "compare negli orari 2-3 giorni prima"
   },
   "FR2476": {
    "status": "ok",
-   "note": "Orari confermati (Ryanair)"
+   "note": "fonte Ryanair"
   },
   "BA572": {
    "status": "attesa",
-   "note": "Non ancora visibile negli orari (compare 2-3 giorni prima)"
+   "note": "compare negli orari 2-3 giorni prima"
   },
   "FR2475": {
    "status": "ok",
-   "note": "Orari confermati (Ryanair)"
+   "note": "fonte Ryanair"
   }
  }
 }

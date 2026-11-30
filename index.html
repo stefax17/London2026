@@ -69,7 +69,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fcheck{margin-bottom:12px;border-width:2px}
 .fcheck.ok{background:var(--green-soft);border-color:#2f9e5b}.fcheck.bad{background:color-mix(in srgb,#c8102e 12%,var(--surface));border-color:#c8102e}.fcheck.wait{border-color:var(--line)}
 .fcheck b{display:block;font-size:15px}.fcheck span{font-size:13px;color:var(--muted)}
-.fstat{font-size:12px;margin-top:4px;font-weight:600}
+.fstat{font-size:12px;margin-top:4px;font-weight:600;grid-column:2}
 .fstat.ok{color:#2f7a4d}.fstat.bad{color:#c8102e}.fstat.wait,.fstat.err{color:var(--muted)}
 a.tickets{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;margin:0 0 12px}
 .hero-row a.tickets{margin:0}
@@ -1097,7 +1097,7 @@ function loadFlights(){
       ? `<b>🔴 Attenzione: ${bad.length === 1 ? "un volo è cambiato" : bad.length + " voli sono cambiati"}</b><span>${esc(bad.map(([id, f]) => id + ": " + f.note).join(" · "))}. Controllate email e app della compagnia. Ultimo controllo: ${esc(when)}.</span>`
       : ok.length === vals.length
         ? `<b>🟢 Voli controllati: tutto confermato</b><span>Ultimo controllo: ${esc(when)}.</span>`
-        : `<b>⚪ Controllo voli attivo: nessun cambiamento</b><span>${ok.length ? ok.length + " su " + vals.length + " già confermati; gli altri" : "I voli"} British Airways compare negli orari 2–3 giorni prima della partenza; Ryanair si controlla già sul suo calendario ufficiale. Ultimo controllo: ${esc(when)}.</span>`;
+        : `<b>⚪ Controllo voli attivo: nessun cambiamento</b><span>${ok.length ? ok.length + " voli su " + vals.length + " già confermati. " : ""}I voli British Airways compaiono negli orari 2–3 giorni prima della partenza, i Ryanair si controllano già sul calendario ufficiale. Ultimo controllo: ${esc(when)}.</span>`;
   }).catch(() => {});
 }
 

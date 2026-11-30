@@ -129,13 +129,13 @@ def check(fl):
     if diffs:
         return {"status": "cambiato", "note": "; ".join(diffs)}
     if found:
-        note = "Orari confermati (" + ", ".join(sources) + ")"
+        note = "fonte " + ", ".join(sources)
         if extra:
             note += ", " + "; ".join(extra)
         return {"status": "ok", "note": note}
     if errors == 3:
         return {"status": "errore", "note": "Siti dei voli non raggiungibili"}
-    return {"status": "attesa", "note": "Non ancora visibile negli orari (compare 2-3 giorni prima)"}
+    return {"status": "attesa", "note": "compare negli orari 2-3 giorni prima"}
 
 
 def main():

@@ -1097,7 +1097,7 @@ function loadFlights(){
       ? `<b>🔴 Attenzione: ${bad.length === 1 ? "un volo è cambiato" : bad.length + " voli sono cambiati"}</b><span>${esc(bad.map(([id, f]) => id + ": " + f.note).join(" · "))}. Controllate email e app della compagnia. Ultimo controllo: ${esc(when)}.</span>`
       : ok.length === vals.length
         ? `<b>🟢 Voli controllati: tutto confermato</b><span>Ultimo controllo: ${esc(when)}.</span>`
-        : `<b>⚪ Controllo voli attivo: nessun cambiamento</b><span>${ok.length ? ok.length + " su " + vals.length + " già confermati; gli altri" : "I voli"} compaiono negli orari 1–2 giorni prima della partenza. Ultimo controllo: ${esc(when)}.</span>`;
+        : `<b>⚪ Controllo voli attivo: nessun cambiamento</b><span>${ok.length ? ok.length + " su " + vals.length + " già confermati; gli altri" : "I voli"} British Airways compare negli orari 2–3 giorni prima della partenza; Ryanair si controlla già sul suo calendario ufficiale. Ultimo controllo: ${esc(when)}.</span>`;
   }).catch(() => {});
 }
 

@@ -722,7 +722,6 @@ const CHECK = [
     {id:"b_bm", s:"British Museum", t:"British Museum: slot gratuito per venerdì 4 dicembre verso le 17:30", n:"Gratis, sul sito del museo. Il venerdì è aperto fino alle 20:30."},
     {id:"b_nhm", s:"Natural History Museum", t:"Natural History Museum: slot gratuito per domenica 6 dicembre alle 12:00, per 8", n:"Gratis sul sito del museo. Le domeniche di dicembre senza prenotazione la coda per entrare può essere di 30–60 min."},
     {id:"b_sci", s:"Science Museum", t:"Science Museum: slot gratuito per domenica 6 dicembre verso le 14:30, per 8", n:"Gratis sul sito del museo. Si entra anche senza, ma le domeniche di dicembre c'è spesso coda: con lo slot si entra subito."},
-    {id:"b_tea", s:"Sala da tè", t:"Sala da tè per domenica pomeriggio verso le 16:45, per 8", n:"Tè e scones, ~£8–15 a testa. Meglio prenotare."},
     {id:"b_cena1", s:"Cena venerdì", t:"Cena di venerdì 4 dicembre alle 19:45: Poppies Fish & Chips Soho, per 8", n:"Il più votato per venerdì. Dire che ci sono bambini."},
     {id:"b_cena2", s:"Cena sabato", t:"Cena di sabato 5 dicembre alle 18:30 (massimo 18:45): Honest Burgers Portobello, per 8", n:"Non accetta prenotazioni online, ma via mail hanno confermato il tavolo per 8."},
     {id:"b_cena3", s:"Cena domenica", t:"Cena di domenica 6 dicembre verso le 19:30: The Windsor Castle, Sunday roast per 8", n:"Prenotare chiedendo il roast: la domenica sera può finire e alcune cucine chiudono presto."},
@@ -781,7 +780,7 @@ const DAYS = [
     ["17:55","Central line diretta da St Paul's a Notting Hill Gate (~20 min), poi ~10 min a piedi su Portobello Road"],
     ["18:30","Cena da Honest Burgers Portobello: tavolo prenotato alle 18:30, arrivare al massimo entro le 18:45. Se si è in ritardo, saltare St Paul's"]
   ]},
-  {d:"Domenica 6 dicembre", meals:[["Colazione","A casa con i cupcake comprati sabato a Spitalfields","Colazione a casa con la spesa"],["Pranzo","Pranzo al sacco nell'area picnic del Natural History Museum verso le 13:00, più qualche snack per i ragazzi: panini preparati a casa la mattina. Le caffetterie del museo a quell'ora sono prese d'assalto","Caffetteria del museo (coda lunga), oppure Pret, Leon o Wagamama (♥2) a South Kensington"],["Merenda","Cupcake da The Hummingbird Bakery a South Kensington (Old Brompton Road, 3–5 min dai musei), verso le 15:50 tra Science Museum e Harrods, ~15 min (aperto fino alle 20)","Il tè con gli scones delle 16:45"],["Cena","The Windsor Castle (♥4): pub storico con il Sunday roast, 10 min da casa, ~£20–25. Prenotare: la sera il roast può finire","Pub a Covent Garden prima di rientrare: The Porterhouse (irlandese) o Lamb & Flag (birre inglesi alla spina); oppure Pizza Pilgrims Queensway (♥1) vicino a casa"]], legs:[["home","guard","metro","Circle o District line diretta da Notting Hill Gate a St James's Park (~20 min), poi 8 min a piedi"],["guard","horseguards","walk","A piedi attraverso St James's Park fino a Horse Guards (~15 min, con calma)"],["horseguards","nhm","metro","5 min a piedi fino alla fermata St James's Park, poi District o Circle line diretta fino a South Kensington (~10 min)"],["nhm","sci","walk","Accanto, 2 min a piedi"],["sci","harrods","walk","Merenda da Hummingbird su Old Brompton Road, poi 10 min a piedi"],["harrods","lights","bus","Bus rosso di linea al piano di sopra verso Piccadilly e Regent Street, per le luci"],["lights","piccadilly","walk","A piedi: Regent Street, Piccadilly Circus, Leicester Square, Covent Garden"],["piccadilly","r_windsor","metro","Central line da Tottenham Court Road a Notting Hill Gate (15 min), poi ~10 min a piedi"],["r_windsor","home","walk","Dopo cena a piedi fino a casa"]], short:"Dom 6", tag:"Giornata intera", note:"Negozi aperti 12–18.", stops:["guard","horseguards","nhm","sci","harrods","lights","piccadilly","r_windsor"], rows:[
+  {d:"Domenica 6 dicembre", meals:[["Colazione","A casa con i cupcake comprati sabato a Spitalfields","Colazione a casa con la spesa"],["Pranzo","Pranzo al sacco nell'area picnic del Natural History Museum verso le 13:00, più qualche snack per i ragazzi: panini preparati a casa la mattina. Le caffetterie del museo a quell'ora sono prese d'assalto","Caffetteria del museo (coda lunga), oppure Pret, Leon o Wagamama (♥2) a South Kensington"],["Merenda","Verso le 15:45: cupcake da portare via da The Hummingbird Bakery (Old Brompton Road, aperto fino alle 20), poi tè e scones al Café del V&A Museum, accanto ai musei, senza prenotazione","Tè e cupcake direttamente da Hummingbird, se ci sono posti"],["Cena","The Windsor Castle (♥4): pub storico con il Sunday roast, 10 min da casa, ~£20–25. Prenotare: la sera il roast può finire","Pub a Covent Garden prima di rientrare: The Porterhouse (irlandese) o Lamb & Flag (birre inglesi alla spina); oppure Pizza Pilgrims Queensway (♥1) vicino a casa"]], legs:[["home","guard","metro","Circle o District line diretta da Notting Hill Gate a St James's Park (~20 min), poi 8 min a piedi"],["guard","horseguards","walk","A piedi attraverso St James's Park fino a Horse Guards (~15 min, con calma)"],["horseguards","nhm","metro","5 min a piedi fino alla fermata St James's Park, poi District o Circle line diretta fino a South Kensington (~10 min)"],["nhm","sci","walk","Accanto, 2 min a piedi"],["sci","harrods","walk","Cupcake da Hummingbird, tè al Café del V&A, poi 10 min a piedi fino a Harrods"],["harrods","lights","bus","Bus rosso di linea da Knightsbridge, al piano di sopra verso Piccadilly e Regent Street, per le luci"],["lights","piccadilly","walk","A piedi: Regent Street, Piccadilly Circus, Leicester Square, Covent Garden"],["piccadilly","r_windsor","metro","Central line da Tottenham Court Road a Notting Hill Gate (15 min), poi ~10 min a piedi"],["r_windsor","home","walk","Dopo cena a piedi fino a casa"]], short:"Dom 6", tag:"Giornata intera", note:"Negozi aperti 12–18.", stops:["guard","horseguards","nhm","sci","harrods","lights","piccadilly","r_windsor"], rows:[
     ["9:10","Partenza: Circle o District line diretta da Notting Hill Gate a St James's Park (~20 min), poi 8 min a piedi"],
     ["9:40","Buckingham Palace: posto davanti ai cancelli. Alle 10:00 Sunday Parade con la banda (verificare il calendario di dicembre), poi foto"],
     ["10:30","St James's Park: passeggiata con scoiattoli e pellicani, attraversandolo fino a Horse Guards"],
@@ -790,9 +789,9 @@ const DAYS = [
     ["11:35","Davanti al Natural History Museum: 25 min per i controlli di sicurezza"],
     ["12:00","Natural History Museum (slot prenotato): dinosauri, la balena, terremoti e vulcani. Verso le 13:00 pranzo al sacco nell'area picnic del museo: le caffetterie a quell'ora sono prese d'assalto (vedi Dove mangiare)"],
     ["14:30","Science Museum, proprio accanto (slot prenotato, sale gratuite; Wonderlab è a pagamento e si salta)"],
-    ["15:50","Merenda: cupcake da The Hummingbird Bakery su Old Brompton Road, ~15 min"],
-    ["16:15","Harrods, solo un passaggio veloce (~20 min). Se si è in ritardo è la prima cosa da saltare"],
-    ["16:45","Tè e scones in una sala da tè, poi bus rosso di linea al piano di sopra lungo Regent Street per le luci ★ (£1,75, sotto gli 11 anni gratis)"],
+    ["15:45","Merenda: cupcake da portare via da The Hummingbird Bakery su Old Brompton Road, poi tè e scones al Café del V&A Museum (sale storiche dell'Ottocento, ingresso gratis, senza prenotazione), ~45 min. Il caffè la domenica chiude prima del museo: arrivare entro le 16"],
+    ["16:45","Harrods, solo un passaggio veloce (~20 min, 10 min a piedi dal V&A). Se si è in ritardo è la prima cosa da saltare"],
+    ["17:15","Bus rosso di linea da Knightsbridge, al piano di sopra lungo Regent Street per le luci ★ (£1,75, sotto gli 11 anni gratis)"],
     ["18:00","A piedi: Piccadilly Circus con i maxischermi, Leicester Square, Covent Garden con il grande albero di Natale"],
     ["19:00","Rientro verso casa e cena (vedi Dove mangiare)"]
   ]},
@@ -1075,7 +1074,7 @@ function renderRank(){
 const ROW_TAG = {
   "0|~15:45":"f", "0|16:30":"f", "0|17:30":"b", "0|19:45":"b",
   "1|10:00":"p", "1|12:00":"f", "1|12:45":"f", "1|13:45":"p", "1|15:00":"p", "1|15:45":"f", "1|16:40":"f", "1|17:05":"f", "1|17:20":"f", "1|18:30":"b",
-  "2|9:40":"f", "2|10:30":"f", "2|10:50":"f", "2|12:00":"b", "2|14:30":"b", "2|15:50":"f", "2|16:15":"f", "2|16:45":"b", "2|18:00":"f", "2|19:00":"b",
+  "2|9:40":"f", "2|10:30":"f", "2|10:50":"f", "2|12:00":"b", "2|14:30":"b", "2|15:45":"f", "2|16:45":"f", "2|17:15":"f", "2|18:00":"f", "2|19:00":"b",
   "3|10:00":"f", "3|11:00":"f"
 };
 const TAG_TXT = {p:"Pagato: non saltare", b:"Prenotato (gratis o da pagare sul posto)", f:"Gratis: si può saltare"};
@@ -1340,7 +1339,8 @@ const DAY_FOOD = [
   [
     {n:"Area picnic del Natural History Museum", ll:[51.4961,-0.1772], m:"Pranzo al sacco verso le 13:00", d:"Panini da casa e snack: le caffetterie del museo a quell'ora sono pienissime"},
     {n:"Pret / Leon / Wagamama", ll:[51.4936,-0.1734], m:"Pranzo", alt:true, zone:"South Kensington"},
-    {n:"The Hummingbird Bakery South Kensington", ll:[51.4933,-0.1755], m:"Merenda", d:"47 Old Brompton Road, chiude alle 20"},
+    {n:"The Hummingbird Bakery South Kensington", ll:[51.4933,-0.1755], m:"Merenda: cupcake da portare via", d:"47 Old Brompton Road, chiude alle 20"},
+    {n:"Café del V&A Museum", ll:[51.4963,-0.1718], m:"Merenda: tè e scones", d:"Dentro il V&A, sale storiche, senza prenotazione. Il caffè la domenica chiude prima del museo"},
     {f:"r_windsor", m:"Cena"},
     {f:"r_porterhouse", m:"Cena", alt:true},
     {f:"r_lambflag", m:"Cena", alt:true},

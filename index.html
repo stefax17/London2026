@@ -66,6 +66,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tg{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:0;flex:none}
 .tg-p{background:#c8102e}.tg-b{background:#e0a800}.tg-f{background:#2f9e5b}
 .tg-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:0 0 12px}
+.fcheck{margin-bottom:12px;border-width:2px}
+.fcheck.ok{background:var(--green-soft);border-color:#2f9e5b}.fcheck.bad{background:color-mix(in srgb,#c8102e 12%,var(--surface));border-color:#c8102e}.fcheck.wait{border-color:var(--line)}
+.fcheck b{display:block;font-size:15px}.fcheck span{font-size:13px;color:var(--muted)}
+.fstat{font-size:12px;margin-top:4px;font-weight:600}
+.fstat.ok{color:#2f7a4d}.fstat.bad{color:#c8102e}.fstat.wait,.fstat.err{color:var(--muted)}
 a.tickets{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;margin:0 0 12px}
 .hero-row a.tickets{margin:0}
 .btn-ghost{background:#1d2b4f;border:1px solid #1d2b4f;color:#fff;border-radius:999px;padding:8px 14px;font-weight:600}
@@ -397,16 +402,17 @@ footer{padding:34px 0 40px;text-align:center;font-size:13px;color:var(--muted)}
   <section id="logistica">
     <h2>Logistica</h2>
     <p class="lead">Voli, arrivo all'appartamento e ritorno.</p>
+    <div class="card fcheck" id="flightCheck" hidden></div>
     <div class="grid2">
       <div class="card">
         <div class="fam"><span class="pill red">Famiglia Milano</span><span class="muted small">Linate ⇄ Heathrow</span></div>
-        <div class="flight"><div class="d">VEN 4</div><div class="r">LIN 12:40 → LHR 13:40</div><div class="t">Volo diretto, 2h (ora locale UK, –1h rispetto all'Italia)</div></div>
-        <div class="flight"><div class="d">LUN 7</div><div class="r">LHR 12:35 → LIN 15:40</div><div class="t">Volo diretto · uscire di casa entro le 9:30</div></div>
+        <div class="flight"><div class="d">VEN 4</div><div class="r">LIN 12:40 → LHR 13:40</div><div class="t">British Airways BA569 · Volo diretto, 2h (ora locale UK, –1h rispetto all'Italia)</div><div class="fstat" data-fstat="BA569"></div></div>
+        <div class="flight"><div class="d">LUN 7</div><div class="r">LHR 12:35 → LIN 15:40</div><div class="t">British Airways BA572 · Volo diretto · uscire di casa entro le 9:30</div><div class="fstat" data-fstat="BA572"></div></div>
       </div>
       <div class="card">
         <div class="fam"><span class="pill gold">Famiglia Brindisi</span><span class="muted small">Brindisi ⇄ Stansted</span></div>
-        <div class="flight"><div class="d">VEN 4</div><div class="r">BDS 10:15 → STN 12:15</div><div class="t">Ryanair FR2476, diretto</div></div>
-        <div class="flight"><div class="d">LUN 7</div><div class="r">STN 16:15 → BDS 20:05</div><div class="t">Ryanair FR2475 · lasciare il centro entro le 13:00</div></div>
+        <div class="flight"><div class="d">VEN 4</div><div class="r">BDS 10:15 → STN 12:15</div><div class="t">Ryanair FR2476, diretto</div><div class="fstat" data-fstat="FR2476"></div></div>
+        <div class="flight"><div class="d">LUN 7</div><div class="r">STN 16:15 → BDS 20:05</div><div class="t">Ryanair FR2475 · lasciare il centro entro le 13:00</div><div class="fstat" data-fstat="FR2475"></div></div>
       </div>
     </div>
 
@@ -1074,6 +1080,27 @@ const ROW_TAG = {
 };
 const TAG_TXT = {p:"Pagato: non saltare", b:"Prenotato (gratis o da pagare sul posto)", f:"Gratis: si può saltare"};
 
+// Stato dei voli: voli.json aggiornato ogni mattina dal controllo automatico (tools/check_flights.py)
+function loadFlights(){
+  fetch("voli.json?" + Date.now()).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !d.flights) return;
+    const ICONS = {ok:"🟢 Confermato", cambiato:"🔴 Cambiato", attesa:"⚪ In attesa", errore:"⚠️ Controllo non riuscito"};
+    const CLS = {ok:"ok", cambiato:"bad", attesa:"wait", errore:"err"};
+    const vals = Object.entries(d.flights);
+    vals.forEach(([id, f]) => { const el = document.querySelector(`[data-fstat="${id}"]`); if (el) { el.className = "fstat " + (CLS[f.status] || "wait"); el.textContent = `${ICONS[f.status] || f.status}: ${f.note}`; } });
+    const bad = vals.filter(([, f]) => f.status === "cambiato"), ok = vals.filter(([, f]) => f.status === "ok");
+    let when = d.checked;
+    try { when = new Date(d.checked).toLocaleString("it-IT", {timeZone:"Europe/Rome", day:"numeric", month:"numeric", hour:"2-digit", minute:"2-digit"}); } catch (e) {}
+    const box = $("#flightCheck"); box.hidden = false;
+    box.className = "card fcheck " + (bad.length ? "bad" : ok.length === vals.length ? "ok" : "wait");
+    box.innerHTML = bad.length
+      ? `<b>🔴 Attenzione: ${bad.length === 1 ? "un volo è cambiato" : bad.length + " voli sono cambiati"}</b><span>${esc(bad.map(([id, f]) => id + ": " + f.note).join(" · "))}. Controllate email e app della compagnia. Ultimo controllo: ${esc(when)}.</span>`
+      : ok.length === vals.length
+        ? `<b>🟢 Voli controllati: tutto confermato</b><span>Ultimo controllo: ${esc(when)}.</span>`
+        : `<b>⚪ Controllo voli attivo: nessun cambiamento</b><span>${ok.length ? ok.length + " su " + vals.length + " già confermati; gli altri" : "I voli"} compaiono negli orari 1–2 giorni prima della partenza. Ultimo controllo: ${esc(when)}.</span>`;
+  }).catch(() => {});
+}
+
 function renderDays(){
   const now = new Date(), today = now.getFullYear() === 2026 && now.getMonth() === 11 ? now.getDate() - 4 : -1;
   $("#days").innerHTML = DAYS.map((d, i) => `<div class="card day ${i === today ? "today" : ""}" id="day-${i}">
@@ -1537,7 +1564,7 @@ if ("IntersectionObserver" in window) {
 
 // ---------- AVVIO ----------
 $("#localBanner").hidden = !!API;
-renderCountdown(); renderDays(); initMap(); renderAll(); setSync(API ? "saving" : "ok");
+renderCountdown(); renderDays(); loadFlights(); initMap(); renderAll(); setSync(API ? "saving" : "ok");
 loadImages();
 if (API) {
   poll();

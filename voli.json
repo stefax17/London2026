@@ -1,0 +1,21 @@
+{
+ "checked": "2026-11-30T07:35Z",
+ "flights": {
+  "BA569": {
+   "status": "attesa",
+   "note": "Non ancora nell'elenco dei voli (compare 1-2 giorni prima)"
+  },
+  "FR2476": {
+   "status": "attesa",
+   "note": "Non ancora nell'elenco dei voli (compare 1-2 giorni prima)"
+  },
+  "BA572": {
+   "status": "attesa",
+   "note": "Non ancora nell'elenco dei voli (compare 1-2 giorni prima)"
+  },
+  "FR2475": {
+   "status": "attesa",
+   "note": "Non ancora nell'elenco dei voli (compare 1-2 giorni prima)"
+  }
+ }
+}

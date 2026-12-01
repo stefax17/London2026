@@ -78,11 +78,13 @@ def flightstats(fl):
     data = json.loads(mt.group(1))
     label = datetime.date(int(y), int(m), int(d)).strftime("%d-%b")
     days = data.get("props", {}).get("initialState", {}).get("flightTracker", {}).get("otherDays", [])
-    for day in days:
+    for i, day in enumerate(days):
         if day.get("date1") == label:
             for f in day.get("flights", []):
                 if f.get("departureAirport", {}).get("iata") == fl["from"]:
                     return {"found": True, "diffs": compare(fl, f.get("departureTime24"), f.get("arrivalTime24"), "FlightStats")}
+            if i == len(days) - 1:
+                return None  # ultimo giorno della finestra: spesso è ancora vuoto, non è un segnale affidabile
             return {"found": False, "diffs": [f"FlightStats: nessun volo {fl['id']} il {int(d)}/{int(m)}"]}
     return None
 

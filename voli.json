@@ -1,13 +1,13 @@
 {
- "checked": "2026-12-02T07:49Z",
+ "checked": "2026-12-03T07:48Z",
  "flights": {
   "BA569": {
    "status": "ok",
-   "note": "fonte FlightStats"
+   "note": "fonte FlightStats, FlightAware"
   },
   "FR2476": {
    "status": "ok",
-   "note": "fonte Ryanair, FlightStats"
+   "note": "fonte Ryanair, FlightStats, FlightAware"
   },
   "BA572": {
    "status": "attesa",

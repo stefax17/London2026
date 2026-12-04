@@ -1,21 +1,17 @@
 {
- "checked": "2026-12-04T07:48Z",
+ "checked": "2026-12-04T23:00Z",
  "flights": {
-  "BA569": {
-   "status": "cambiato",
-   "note": "FlightAware: volo cancellato"
-  },
   "FR2476": {
    "status": "ok",
-   "note": "fonte Ryanair, FlightStats, FlightAware"
+   "note": "volo già effettuato"
   },
   "BA572": {
-   "status": "attesa",
-   "note": "compare negli orari 2-3 giorni prima"
+   "status": "ok",
+   "note": "fonte FlightStats"
   },
   "FR2475": {
    "status": "ok",
-   "note": "fonte Ryanair"
+   "note": "fonte Ryanair, FlightStats"
   }
  }
 }

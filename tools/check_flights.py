@@ -15,7 +15,6 @@ import datetime, json, re, sys, urllib.request
 
 # Orari attesi in ora locale dell'aeroporto. A dicembre Londra = UTC, Italia = UTC+1.
 FLIGHTS = [
-    {"id": "BA569",  "fa": "BAW569",  "date": "2026-12-04", "from": "LIN", "to": "LHR", "dep": "12:40", "arr": "13:40"},
     {"id": "FR2476", "fa": "RYR2476", "date": "2026-12-04", "from": "BDS", "to": "STN", "dep": "10:15", "arr": "12:15"},
     {"id": "BA572",  "fa": "BAW572",  "date": "2026-12-07", "from": "LHR", "to": "LIN", "dep": "12:35", "arr": "15:40"},
     {"id": "FR2475", "fa": "RYR2475", "date": "2026-12-07", "from": "STN", "to": "BDS", "dep": "16:15", "arr": "20:05"},
@@ -112,6 +111,10 @@ def flightaware(fl):
 
 
 def check(fl):
+    # volo già partito: le fonti lo tolgono dagli orari futuri, non è un cambiamento
+    dep_utc = datetime.datetime.strptime(fl["date"] + " " + fl["dep"], "%Y-%m-%d %H:%M") - datetime.timedelta(hours=TZ.get(fl["from"], 0))
+    if datetime.datetime.utcnow() > dep_utc + datetime.timedelta(hours=1):
+        return {"status": "ok", "note": "volo già effettuato"}
     found, diffs, extra, sources, errors = False, [], [], [], 0
     for name, fn in (("Ryanair", ryanair), ("FlightStats", flightstats), ("FlightAware", flightaware)):
         try:

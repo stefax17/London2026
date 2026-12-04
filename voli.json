@@ -1,9 +1,9 @@
 {
- "checked": "2026-12-03T07:48Z",
+ "checked": "2026-12-04T07:48Z",
  "flights": {
   "BA569": {
-   "status": "ok",
-   "note": "fonte FlightStats, FlightAware"
+   "status": "cambiato",
+   "note": "FlightAware: volo cancellato"
   },
   "FR2476": {
    "status": "ok",

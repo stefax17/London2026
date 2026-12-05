@@ -771,7 +771,7 @@ const FOOD = [
 
 const CHECK = [
   {g:"Prenotazioni del programma", items:[
-    {id:"b_tussauds", s:"Cere + London Eye", t:"Combinato cere + London Eye: cere domenica 6 alle 10:30 per tutte e due le famiglie, London Eye sabato 5 alle 13:45 (Brindisi) e domenica (Milano, orario da definire)", n:"Date cambiate per il volo cancellato della famiglia Milano. Biglietti nella cartella Drive."},
+    {id:"b_tussauds", s:"Cere + London Eye", t:"Combinato cere + London Eye: cere domenica 6 alle 10:30 per tutte e due le famiglie, London Eye sabato 5 alle 13:45 (Brindisi) e domenica 6 alle 14:00 (Milano)", n:"Date cambiate per il volo cancellato della famiglia Milano. Biglietti nella cartella Drive."},
     {id:"b_cruise", s:"Crociera", t:"Crociera per sabato 5 dicembre: River Pass Hop-On Hop-Off 24 ore di City Cruises", n:"Comprato. Vale 24 ore dal primo utilizzo, con salita e discesa libere: si parte dal London Eye Pier, proprio sotto la ruota, fino a Tower Pier, con la prima barca dopo il London Eye. Verificare sugli orari del pass che d'inverno le barche verso la Torre fermino al London Eye Pier, altrimenti 10 min a piedi fino a Westminster Pier. Biglietti nella cartella Drive."},
     {id:"b_bm", s:"British Museum", t:"British Museum: slot gratuito per venerdì 4 dicembre verso le 17:30", n:"Gratis, sul sito del museo. Il venerdì è aperto fino alle 20:30."},
     {id:"b_nhm", s:"Natural History Museum", t:"Natural History Museum: slot gratuito per domenica 6 dicembre alle 12:00, per 8 (si arriva verso le 12:30 dopo le cere)", n:"Gratis sul sito del museo. Le domeniche di dicembre senza prenotazione la coda per entrare può essere di 30–60 min."},
@@ -837,7 +837,7 @@ const DAYS = [
     ["10:30","Museo delle cere ★ (Madame Tussauds, Baker Street), tutte e due le famiglie: biglietto spostato a domenica, ~1 ora e mezza"],
     ["12:00","Circle line diretta da Baker Street a South Kensington (~15 min)"],
     ["12:30","Natural History Museum (slot delle 12:00: si arriva con circa mezz'ora di ritardo, di solito si entra lo stesso): dinosauri, la balena, terremoti e vulcani. Verso le 13:30 pranzo al sacco nell'area picnic (vedi Dove mangiare)"],
-    ["Facoltativo","Famiglia Milano: London Eye spostato a domenica, orario da definire. Se lo fanno, dopo il Natural History Museum District o Circle line fino a Westminster invece della merenda"],
+    ["13:30","Famiglia Milano: pranzo al sacco veloce, poi District o Circle line da South Kensington a Westminster (~10 min) e a piedi su Westminster Bridge. London Eye alle 14:00 (30 min). Alle 14:30 di nuovo District o Circle line fino a South Kensington, per ritrovarsi alla merenda delle 15:45. La famiglia Brindisi resta al museo fino alle 15:30"],
     ["15:45","Merenda: cupcake da portare via da The Hummingbird Bakery su Old Brompton Road, poi tè e scones al Café del V&A Museum (sale storiche dell'Ottocento, ingresso gratis, senza prenotazione), ~45 min. Il caffè la domenica chiude prima del museo: arrivare entro le 16"],
     ["16:45","Harrods, solo un passaggio veloce (~20 min, 10 min a piedi dal V&A). Se si è in ritardo è la prima cosa da saltare"],
     ["17:15","Bus rosso di linea da Knightsbridge, al piano di sopra lungo Regent Street per le luci ★ (£1,75, sotto gli 11 anni gratis)"],
@@ -1123,7 +1123,7 @@ function renderRank(){
 const ROW_TAG = {
   "0|~15:45":"f", "0|16:30":"f", "0|17:30":"b", "0|19:45":"b",
   "1|10:30":"b", "1|12:00":"f", "1|12:45":"f", "1|13:45":"p", "1|15:00":"p", "1|15:45":"f", "1|16:40":"f", "1|17:05":"f", "1|17:20":"f", "1|18:30":"b",
-  "2|10:30":"p", "2|12:30":"b", "2|Facoltativo":"p", "2|15:45":"f", "2|16:45":"f", "2|17:15":"f", "2|18:00":"f", "2|19:00":"b",
+  "2|10:30":"p", "2|12:30":"b", "2|13:30":"p", "2|15:45":"f", "2|16:45":"f", "2|17:15":"f", "2|18:00":"f", "2|19:00":"b",
   "3|10:00":"f", "3|11:00":"f"
 };
 const ROW_LINK = {"0|17:30":"museo-bm", "1|10:30":"museo-sci", "2|12:30":"museo-nhm"};

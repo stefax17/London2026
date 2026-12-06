@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-05T07:48Z",
+ "checked": "2026-12-06T07:48Z",
  "flights": {
   "FR2476": {
    "status": "ok",
@@ -7,11 +7,11 @@
   },
   "BA572": {
    "status": "ok",
-   "note": "fonte FlightStats"
+   "note": "fonte FlightStats, FlightAware"
   },
   "FR2475": {
    "status": "ok",
-   "note": "fonte Ryanair, FlightStats"
+   "note": "fonte Ryanair, FlightStats, FlightAware"
   }
  }
 }

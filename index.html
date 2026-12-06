@@ -842,12 +842,15 @@ const DAYS = [
     ["18:00","A piedi: Piccadilly Circus con i maxischermi, Leicester Square, Covent Garden con il grande albero di Natale"],
     ["19:00","Rientro verso casa e cena (vedi Dove mangiare)"]
   ]},
-  {d:"Lunedì 7 dicembre", meals:[["Pranzo","Famiglia Milano in aeroporto a Heathrow; famiglia Brindisi a Liverpool Street (Pret o Leon, ♥2) prima del treno","Panini preparati a casa con quello che resta della spesa"]], legs:[["home","hamleys","metro","Central line fino a Oxford Circus (10 min), poi 3 min a piedi su Regent Street"],["hamleys","home","metro","A piedi fino a Leicester Square per LEGO e M&M's (~10 min), poi Central line da Tottenham Court Road a Notting Hill Gate (15 min) e bagagli"]], short:"Lun 7", tag:"Partenza", note:"Check-out entro le 10:00. Per la famiglia Brindisi si decide sul posto: 1) l'host tiene le valigie fino a mezzogiorno e il programma resta com'è; 2) alle 9:45 valigie al deposito bagagli della stazione di Liverpool Street (~£15 a valigia; Gift Zone apre solo alle 10:30), poi Central line fino a Oxford Circus per i negozi e ritorno in stazione per il treno; 3) niente negozi: con calma a Liverpool Street, al massimo Gift Zone e Hummingbird lì vicino.", stops:["hamleys"], rows:[
+  {d:"Lunedì 7 dicembre", meals:[["Pranzo","Famiglia Milano in aeroporto a Heathrow; famiglia Brindisi a Liverpool Street (Pret o Leon, ♥2) prima del treno","Panini preparati a casa con quello che resta della spesa"]], legs:[["home","hamleys","metro","Valigie al deposito di Liverpool Street (Hammersmith & City o Circle line da Latimer Road), poi Central line fino a Oxford Circus"]], short:"Lun 7", tag:"Partenza", note:"Check-out entro le 10:00: la famiglia Brindisi lascia le valigie al deposito bagagli della stazione di Liverpool Street e le riprende prima del treno.", stops:["hamleys"], rows:[
     ["9:30","Famiglia Milano esce di casa verso Heathrow (volo 12:35)"],
-    ["10:00","Famiglia Brindisi: Central line fino a Oxford Circus, Hamleys su Regent Street, 7 piani di giocattoli (~40 min)"],
-    ["11:00","A piedi fino a Leicester Square (~10 min): LEGO Store e M&M's World, uno accanto all'altro (~30 min)"],
-    ["11:45","Central line da Tottenham Court Road a casa (15 min): si prendono i bagagli"],
-    ["12:20","Central line diretta fino a Liverpool Street (~25 min). Gift Zone e The Hummingbird Bakery a Spitalfields (spuntino per il viaggio), entrambi a 3 min dalla stazione, solo se avanza tempo"],
+    ["9:30","Famiglia Brindisi esce con le valigie: a piedi fino a Latimer Road, poi Hammersmith & City o Circle line diretta fino a Liverpool Street (~30 min)"],
+    ["10:05","Valigie al deposito bagagli della stazione di Liverpool Street (~£12–15 a valigia, verificare)"],
+    ["10:15","Central line da Liverpool Street a Oxford Circus (~10 min)"],
+    ["10:30","Hamleys su Regent Street, 7 piani di giocattoli (~40 min)"],
+    ["11:15","A piedi fino a Leicester Square (~10 min): LEGO Store e M&M's World, uno accanto all'altro (~30 min)"],
+    ["11:50","Central line da Tottenham Court Road a Liverpool Street (~10 min)"],
+    ["12:15","Si riprendono le valigie. Se avanza tempo, The Hummingbird Bakery a Spitalfields (3 min dalla stazione) per uno spuntino da viaggio"],
     ["13:15","Famiglia Brindisi prende lo Stansted Express da Liverpool Street"],
     ["16:15","Volo Stansted → Brindisi"]
   ]}
@@ -1122,7 +1125,7 @@ const ROW_TAG = {
   "0|~15:45":"f", "0|16:30":"f", "0|17:30":"b", "0|19:45":"b",
   "1|10:30":"b", "1|12:00":"f", "1|12:45":"f", "1|13:45":"f", "1|15:00":"p", "1|15:45":"f", "1|16:40":"f", "1|17:05":"f", "1|17:20":"f",
   "2|10:30":"p", "2|12:30":"b", "2|13:30":"p", "2|15:45":"f", "2|16:45":"f", "2|17:15":"f", "2|18:00":"f", "2|19:00":"b",
-  "3|10:00":"f", "3|11:00":"f"
+  "3|10:30":"f", "3|11:15":"f"
 };
 const ROW_LINK = {"0|17:30":"museo-bm", "1|10:30":"museo-sci", "2|12:30":"museo-nhm"};
 const TAG_TXT = {p:"Pagato: non saltare", b:"Prenotato (gratis o da pagare sul posto)", f:"Gratis: si può saltare"};
